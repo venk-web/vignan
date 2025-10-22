@@ -23,6 +23,8 @@ cd tomcat10/bin/
 ./startup.sh start
 ps -ef|grep tomcat
 
+http://<your-ec2-public-ip>:8080    (make sure jenkins is also running with 8080 port, so changt it to 9090 in server.xml and restart tomcat)
+
 Install python:
 python3 --version	(already installed)
 curl -O https://bootstrap.pypa.io/get-pip.py
@@ -41,8 +43,10 @@ mvn -version
 Install jenkins:
 sudo wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo
 sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
-sudo dnf list --showduplicates jenkins	= To get all versions list
-sudo dnf install jenkins-2.426.3-1.1 -y
+sudo dnf upgrade
+sudo dnf install fontconfig java-21-openjdk
+sudo dnf install jenkins
+sudo systemctl daemon-reload
 
 sudo systemctl start jenkins
 sudo systemctl enable jenkins
